@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Ucapan Ultah Dira Shetia</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: #fdf6f6;
+      overflow-x: hidden;
+    }
+    .hidden { display: none; }
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 40px;
+      height: 60px;
+      border-radius: 50%;
+      animation: naik 7s linear forwards;
+      opacity: 0.8;
+    }
+    @keyframes naik {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-110vh); }
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #ff5fa2;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Step 0: Salam -->
+  <div id="salam">
+    <h2>👋 Assalamualaikum rraa...</h2>
+  </div>
+
+  <!-- Step 1: Teka-teki -->
+  <div id="tekaTeki" class="hidden">
+    <h3>😏 Jawab dulu kalau mau lanjut!</h3>
+    <p>Tulis jawaban salam yang benar:</p>
+    <input type="text" id="jawaban" placeholder="ketik disini...">
+    <button onclick="cekJawaban()">Cek</button>
+    <p id="pesan"></p>
+  </div>
+
+  <!-- Step 2: Form Nama -->
+  <div id="formNama" class="hidden">
+    <h3>Isi dulu ya:</h3>
+    <input type="text" id="nama" placeholder="Nama">
+    <input type="number" id="tahun" placeholder="Tahun Lahir">
+    <button onclick="tampilkanUcapan()">Lanjut</button>
+  </div>
+
+  <!-- Step 3: Ucapan -->
+  <div id="ucapan" class="hidden">
+    <h2 id="namaTampil"></h2>
+    <p>🎉 بارك الله في عمرك أختي 🎉</p>
+    <p>Semoga panjang umur, sehat selalu, istiqamah, dan dimudahkan segala urusanmu ✨</p>
+    <button onclick="playMusik()">▶️ Putar Musik</button>
+    <div id="musikFrame"></div>
+  </div>
+
+<script>
+  // Setelah salam 3 detik masuk ke teka-teki
+  setTimeout(() => {
+    document.getElementById("salam").classList.add("hidden");
+    document.getElementById("tekaTeki").classList.remove("hidden");
+  }, 3000);
+
+  // Step 1: cek jawaban
+  function cekJawaban() {
+    const jawab = document.getElementById("jawaban").value.toLowerCase().replace(/\s+/g, "");
+    const pesan = document.getElementById("pesan");
+
+    const jawabanBenar = ["waalaikumsalam", "wa'alaikumsalam", "waalaikumsallam"];
+
+    if (jawabanBenar.includes(jawab)) {
+      document.getElementById("tekaTeki").classList.add("hidden");
+      document.getElementById("formNama").classList.remove("hidden");
+    } else {
+      pesan.textContent = "😝 Salah! Coba lagi...";
+    }
+  }
+
+  // Step 2: tampilkan ucapan
+  function tampilkanUcapan() {
+    const nama = document.getElementById("nama").value;
+    const tahun = document.getElementById("tahun").value;
+
+    if (nama && tahun) {
+      document.getElementById("formNama").classList.add("hidden");
+      document.getElementById("ucapan").classList.remove("hidden");
+      document.getElementById("namaTampil").textContent =
+        "🎂 Selamat Ulang Tahun, " + nama + " (" + tahun + ") 🎂";
+
+      // Balon animasi
+      setInterval(createBalloon, 800);
+    }
+  }
+
+  // Step 3: Play Musik (YouTube reff Ngapain Repot)
+  function playMusik() {
+    document.getElementById("musikFrame").innerHTML = `
+      <iframe width="0" height="0"
+        src="https://www.youtube.com/embed/L3aAE2O8_78?start=72&autoplay=1&loop=1&playlist=L3aAE2O8_78"
+        frameborder="0"
+        allow="autoplay; encrypted-media">
+      </iframe>`;
+  }
+
+  // Balon warna-warni
+  function createBalloon() {
+    const balloon = document.createElement("div");
+    balloon.classList.add("balloon");
+    const colors = ["red", "blue", "yellow", "green", "pink", "purple", "orange"];
+    balloon.style.background = colors[Math.floor(Math.random() * colors.length)];
+    balloon.style.left = Math.random() * window.innerWidth + "px";
+    balloon.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(balloon);
+    setTimeout(() => { balloon.remove(); }, 10000);
+  }
+</script>
+</body>
+</html>
